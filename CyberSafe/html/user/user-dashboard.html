@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — CyberSafe</title>
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/user.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🛡️</div>
+      <div><div class="logo-text">CyberSafe</div><span class="logo-badge">User Panel</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <span class="nav-section-label">Menu</span>
+      <a href="user-dashboard.html" class="nav-item active"><span class="nav-icon">📊</span>Dashboard</a>
+      <a href="user-history.html" class="nav-item"><span class="nav-icon">📋</span>Histori Analisis</a>
+      <a href="../articles.html" class="nav-item"><span class="nav-icon">📰</span>Artikel Edukasi</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user-info">
+        <div class="sidebar-avatar" data-user-initial>?</div>
+        <div>
+          <div class="sidebar-user-name" data-username>@username</div>
+          <div class="sidebar-user-role">Kreator TikTok</div>
+        </div>
+      </div>
+      <button class="nav-item w-full" id="btn-logout" style="color:var(--danger)"><span class="nav-icon">🚪</span>Logout</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+      <span class="topbar-title">Dashboard</span>
+      <div class="topbar-actions">
+        <span style="font-size:0.875rem;color:var(--text-muted)" data-username>@username</span>
+      </div>
+    </div>
+    <div class="page-content">
+      <div class="page-header">
+        <h1>Halo, <span data-username style="color:var(--primary)">@username</span> 👋</h1>
+        <p>Berikut ringkasan statistik akun TikTok kamu.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card views">
+          <div class="stat-card-icon views-icon">👁️</div>
+          <div class="stat-card-body">
+            <div class="stat-card-label">Total Views</div>
+            <div class="stat-card-value" id="stat-views">—</div>
+            <div class="stat-card-sub">Seluruh video</div>
+          </div>
+        </div>
+        <div class="stat-card hate">
+          <div class="stat-card-icon hate-icon">💬</div>
+          <div class="stat-card-body">
+            <div class="stat-card-label">Total Hate Comment</div>
+            <div class="stat-card-value" id="stat-hate">—</div>
+            <div class="stat-card-sub">Terdeteksi sistem</div>
+          </div>
+        </div>
+        <div class="stat-card videos">
+          <div class="stat-card-icon video-icon">🎬</div>
+          <div class="stat-card-body">
+            <div class="stat-card-label">Total Video</div>
+            <div class="stat-card-value" id="stat-videos">—</div>
+            <div class="stat-card-sub">Di akun kamu</div>
+          </div>
+        </div>
+        <div class="stat-card risk">
+          <div class="stat-card-icon risk-icon">🎯</div>
+          <div class="stat-card-body">
+            <div class="stat-card-label">Risk Level Terakhir</div>
+            <div class="stat-card-value"><span id="stat-last-risk" class="badge">Belum Dianalisis</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="analyze-cta-card">
+        <h3>🧠 Mulai Analisis Risiko Cyberbullying</h3>
+        <p>Sistem akan menganalisis total views dan hate comment menggunakan Fuzzy Logic Mamdani untuk menentukan tingkat risiko cyberbullying akun kamu.</p>
+        <button id="btn-analyze" class="btn btn-primary btn-lg">🚀 Mulai Analisis Sekarang</button>
+      </div>
+    </div>
+  </main>
+</div>
+<div id="toast-container"></div>
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+<script src="../../js/logic/auth.js"></script>
+<script src="../../js/logic/fuzzy-mamdani.js"></script>
+<script src="../../js/logic/dummy-data.js"></script>
+<script src="../../js/halaman/user-dashboard.js"></script>
+<script>
+document.getElementById('btn-logout').addEventListener('click', () => { AUTH.userLogout(); window.location.href = '../index.html'; });
+document.getElementById('sidebar-toggle')?.addEventListener('click', () => { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('sidebar-overlay').classList.toggle('visible'); });
+document.getElementById('sidebar-overlay')?.addEventListener('click', () => { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sidebar-overlay').classList.remove('visible'); });
+</script>
+</body>
+</html>

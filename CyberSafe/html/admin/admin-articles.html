@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Artikel — CyberSafe Admin</title>
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/admin.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🛡️</div>
+      <div><div class="logo-text">CyberSafe</div><span class="logo-badge">Admin Panel</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <span class="nav-section-label">Menu</span>
+      <a href="admin-dashboard.html" class="nav-item"><span class="nav-icon">📊</span>Dashboard</a>
+      <a href="admin-articles.html" class="nav-item active"><span class="nav-icon">📰</span>Kelola Artikel</a>
+      <a href="admin-analyses.html" class="nav-item"><span class="nav-icon">🔍</span>Histori Analisis</a>
+      <a href="admin-account.html" class="nav-item"><span class="nav-icon">👤</span>Akun TikTok</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user-info">
+        <div class="sidebar-avatar" data-admin-initial>A</div>
+        <div><div class="sidebar-user-name" data-admin-name>Admin</div><div class="sidebar-user-role">Administrator</div></div>
+      </div>
+      <button class="nav-item w-full" id="btn-logout" style="color:var(--danger)"><span class="nav-icon">🚪</span>Logout</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+      <span class="topbar-title">Kelola Artikel</span>
+    </div>
+    <div class="page-content">
+      <div class="page-header">
+        <h1>📰 Kelola Artikel</h1>
+        <p>Tambah, edit, dan hapus artikel edukasi cyberbullying.</p>
+      </div>
+
+      <div class="admin-toolbar">
+        <div class="search-input-wrapper">
+          <span class="search-icon">🔍</span>
+          <input type="text" class="form-control" id="search-articles" placeholder="Cari artikel…">
+        </div>
+        <a href="admin-article-form.html" class="btn btn-primary">➕ Tambah Artikel</a>
+      </div>
+
+      <div class="recent-card">
+        <div class="table-container">
+          <table class="data-table">
+            <thead><tr><th>Thumbnail</th><th>Judul</th><th>Kategori</th><th>Tanggal</th><th>Aksi</th></tr></thead>
+            <tbody id="articles-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<div id="toast-container"></div>
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+<script src="../../js/logic/auth.js"></script>
+<script src="../../js/halaman/landing.js"></script>
+<script src="../../js/halaman/admin-articles.js"></script>
+<script>
+document.getElementById('btn-logout').addEventListener('click', () => { AUTH.adminLogout(); window.location.href = 'admin-login.html'; });
+document.getElementById('sidebar-toggle')?.addEventListener('click', () => { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('sidebar-overlay').classList.toggle('visible'); });
+document.getElementById('sidebar-overlay')?.addEventListener('click', () => { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sidebar-overlay').classList.remove('visible'); });
+</script>
+</body>
+</html>

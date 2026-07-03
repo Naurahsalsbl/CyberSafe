@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hasil Analisis — CyberSafe</title>
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/user.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🛡️</div>
+      <div><div class="logo-text">CyberSafe</div><span class="logo-badge">User Panel</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <span class="nav-section-label">Menu</span>
+      <a href="user-dashboard.html" class="nav-item"><span class="nav-icon">📊</span>Dashboard</a>
+      <a href="user-history.html" class="nav-item"><span class="nav-icon">📋</span>Histori Analisis</a>
+      <a href="../articles.html" class="nav-item"><span class="nav-icon">📰</span>Artikel Edukasi</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user-info">
+        <div class="sidebar-avatar" data-user-initial>?</div>
+        <div>
+          <div class="sidebar-user-name" data-username>@username</div>
+          <div class="sidebar-user-role">Kreator TikTok</div>
+        </div>
+      </div>
+      <button class="nav-item w-full" id="btn-logout" style="color:var(--danger)"><span class="nav-icon">🚪</span>Logout</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+      <span class="topbar-title">Hasil Analisis</span>
+    </div>
+    <div class="page-content">
+
+      <!-- Loading state -->
+      <div id="analysis-loading" class="analysis-progress">
+        <div class="spinner"></div>
+        <h3 style="color:var(--text);margin-top:1.25rem">Menganalisis Akun TikTok…</h3>
+        <p class="progress-step" id="progress-step-label">Menyiapkan data…</p>
+
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progress-bar-fill"></div>
+        </div>
+
+        <ul class="progress-steps-list" id="progress-steps-list">
+          <li data-step="1"><span class="step-icon">⏳</span><span class="step-text">Mengambil data komentar &amp; video</span></li>
+          <li data-step="2"><span class="step-icon">⏳</span><span class="step-text">Tahap 1 — Klasifikasi tiap komentar (Fuzzy Mamdani)</span></li>
+          <li data-step="3"><span class="step-icon">⏳</span><span class="step-text">Tahap 2 — Menghitung jumlah &amp; persentase hate comment</span></li>
+          <li data-step="4"><span class="step-icon">⏳</span><span class="step-text">Tahap 3 — Menghitung tingkat risiko akun (Fuzzy Mamdani)</span></li>
+          <li data-step="5"><span class="step-icon">⏳</span><span class="step-text">Menyusun rekomendasi keamanan</span></li>
+        </ul>
+      </div>
+
+      <!-- Result state -->
+      <div id="analysis-result" class="hidden animate-fade-in">
+        <div class="page-header">
+          <h1>Hasil Analisis untuk <span id="result-username" style="color:var(--primary)">@username</span></h1>
+        </div>
+
+        <!-- Hero result -->
+        <div class="result-hero">
+          <div class="result-risk-label">TINGKAT RISIKO CYBERBULLYING</div>
+          <div class="result-risk-value" id="result-risk-value">—</div>
+          <div class="result-score">Fuzzy Score: <strong id="result-score-val" style="color:var(--primary)">—</strong> / 100</div>
+          <div class="result-score" id="result-hate-percentage" style="margin-top:0.35rem;font-size:0.82rem"></div>
+          <div class="fuzzy-bar-wrapper">
+            <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--text-muted)">
+              <span>Rendah</span><span>Sedang</span><span>Tinggi</span>
+            </div>
+            <div class="fuzzy-bar-track"><div class="fuzzy-bar-fill" id="fuzzy-bar-fill" style="width:0%"></div></div>
+          </div>
+        </div>
+
+        <!-- Score breakdown -->
+        <div class="score-breakdown">
+          <div class="stat-card"><div class="stat-card-icon views-icon">👁️</div><div class="stat-card-body"><div class="stat-card-label">Total Views</div><div class="stat-card-value" id="res-total-views">—</div></div></div>
+          <div class="stat-card"><div class="stat-card-icon hate-icon">💬</div><div class="stat-card-body"><div class="stat-card-label">Hate Comments</div><div class="stat-card-value" id="res-total-hate">—</div></div></div>
+          <div class="stat-card"><div class="stat-card-icon video-icon">🎬</div><div class="stat-card-body"><div class="stat-card-label">Total Video</div><div class="stat-card-value" id="res-total-videos">—</div></div></div>
+          <div class="stat-card"><div class="stat-card-icon risk-icon">🎯</div><div class="stat-card-body"><div class="stat-card-label">Fuzzy Score</div><div class="stat-card-value" id="res-fuzzy-score">—</div></div></div>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="card" style="margin-bottom:1.5rem">
+          <div class="card-header"><span class="card-title">💡 Rekomendasi Tindakan</span></div>
+          <div class="recommendation-list" id="recommendation-list"></div>
+        </div>
+
+        <!-- Video details -->
+        <div class="recent-card" style="margin-bottom:1.5rem">
+          <div class="card-header" style="padding:1rem 1.25rem"><span class="card-title">🎬 Detail Per Video</span></div>
+          <div class="table-container">
+            <table class="data-table">
+              <thead><tr><th>Judul Video</th><th>Views</th><th>Hate Comments</th><th>Fuzzy Score</th><th>Risk Level</th></tr></thead>
+              <tbody id="video-details-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:1rem;flex-wrap:wrap">
+          <a href="user-dashboard.html" class="btn btn-outline btn-lg">← Kembali ke Dashboard</a>
+          <a href="user-history.html" class="btn btn-primary btn-lg">📋 Lihat Histori</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+<div id="toast-container"></div>
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+<script src="../../js/logic/auth.js"></script>
+<script src="../../js/logic/fuzzy-mamdani.js"></script>
+<script src="../../js/logic/dummy-data.js"></script>
+<script src="../../js/logic/recommendation.js"></script>
+<script src="../../js/halaman/user-analysis.js"></script>
+<script>
+document.getElementById('btn-logout').addEventListener('click', () => { AUTH.userLogout(); window.location.href = '../index.html'; });
+document.getElementById('sidebar-toggle')?.addEventListener('click', () => { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('sidebar-overlay').classList.toggle('visible'); });
+document.getElementById('sidebar-overlay')?.addEventListener('click', () => { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sidebar-overlay').classList.remove('visible'); });
+
+// Set user initial and username in sidebar
+const _user = AUTH.getUser();
+if (_user) {
+  document.querySelectorAll('[data-username]').forEach(el => el.textContent = '@' + _user.username);
+  document.querySelectorAll('[data-user-initial]').forEach(el => el.textContent = _user.username.charAt(0).toUpperCase());
+}
+</script>
+</body>
+</html>

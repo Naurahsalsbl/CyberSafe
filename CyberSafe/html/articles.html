@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artikel Edukasi — CyberSafe</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/landing.css">
+</head>
+<body>
+
+<nav class="public-navbar">
+  <div style="display:flex;align-items:center;gap:0.75rem">
+    <div style="width:32px;height:32px;background:linear-gradient(135deg,var(--primary),var(--neon-purple));border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem">🛡️</div>
+    <a href="index.html" style="font-family:var(--font-display);font-weight:700;font-size:1.05rem;color:var(--text);text-decoration:none">CyberSafe</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:1rem">
+    <a href="index.html" class="btn btn-outline btn-sm">🏠 Beranda</a>
+    <a href="user/user-login.html" class="btn btn-primary btn-sm">🚀 Analisis</a>
+  </div>
+</nav>
+
+<main style="padding-top:80px;min-height:100vh">
+  <div class="container section">
+    <div class="page-header text-center" style="margin-bottom:2.5rem">
+      <h1 style="font-size:2rem;color:var(--text)">📰 Artikel Edukasi</h1>
+      <p>Pelajari lebih dalam tentang cyberbullying dan cara melindungi diri di era digital.</p>
+    </div>
+
+    <!-- Filter -->
+    <div style="display:flex;align-items:center;justify-content:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:2rem">
+      <button class="btn btn-primary btn-sm filter-btn active" data-filter="Semua">Semua</button>
+      <button class="btn btn-outline btn-sm filter-btn" data-filter="Rendah">🟢 Risiko Rendah</button>
+      <button class="btn btn-outline btn-sm filter-btn" data-filter="Sedang">🟡 Risiko Sedang</button>
+      <button class="btn btn-outline btn-sm filter-btn" data-filter="Tinggi">🔴 Risiko Tinggi</button>
+    </div>
+
+    <div class="articles-grid" id="articles-grid"></div>
+    <div id="no-articles" class="hidden text-center" style="padding:3rem;color:var(--text-muted)">Tidak ada artikel untuk kategori ini.</div>
+  </div>
+</main>
+
+<footer class="landing-footer">
+  <p>© 2026 CyberSafe — Sistem Analisis Risiko Cyberbullying</p>
+</footer>
+
+<div id="toast-container"></div>
+<script src="../js/logic/auth.js"></script>
+<script src="../js/halaman/landing.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  renderGrid('Semua');
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => { b.classList.remove('active','btn-primary'); b.classList.add('btn-outline'); });
+      btn.classList.add('active','btn-primary'); btn.classList.remove('btn-outline');
+      renderGrid(btn.dataset.filter);
+    });
+  });
+});
+
+function renderGrid(filter) {
+  const grid = document.getElementById('articles-grid');
+  const noEl = document.getElementById('no-articles');
+  let articles = getArticles();
+  if (filter !== 'Semua') articles = articles.filter(a => a.category_risk === filter || a.category_risk === 'Semua');
+  if (!articles.length) { grid.innerHTML = ''; noEl.classList.remove('hidden'); return; }
+  noEl.classList.add('hidden');
+  grid.innerHTML = articles.map(a => articleCardHTML(a)).join('');
+}
+</script>
+</body>
+</html>

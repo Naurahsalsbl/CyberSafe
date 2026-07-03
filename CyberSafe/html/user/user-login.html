@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk — CyberSafe</title>
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/user.css">
+</head>
+<body>
+<div class="login-page">
+  <div class="login-card animate-fade-in">
+    <div class="login-logo">
+      <div class="login-logo-icon">🛡️</div>
+      <div>
+        <div style="font-family:var(--font-display);font-weight:700;color:var(--text)">CyberSafe</div>
+        <div style="font-size:0.7rem;color:var(--text-dim)">Analisis Cyberbullying TikTok</div>
+      </div>
+    </div>
+    <h2>Masukkan Akun TikTok</h2>
+    <p class="subtitle">Masukkan username TikTok kamu untuk memulai analisis risiko cyberbullying.</p>
+
+    <div class="form-group">
+      <label class="form-label">Username TikTok <span>*</span></label>
+      <div style="position:relative">
+        <span style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--text-muted);font-weight:600">@</span>
+        <input id="user-username" type="text" class="form-control" style="padding-left:2rem" placeholder="username_kamu">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password <span>*</span></label>
+      <input id="user-password" type="password" class="form-control" placeholder="Minimal 4 karakter">
+      <div class="form-hint">Password hanya digunakan untuk sesi ini dan tidak disimpan.</div>
+    </div>
+
+    <div id="login-error" class="hidden" style="background:rgba(248,81,73,0.1);border:1px solid rgba(248,81,73,0.3);border-radius:var(--radius-sm);padding:0.75rem;font-size:0.875rem;color:var(--danger);margin-bottom:1rem"></div>
+
+    <button id="btn-login" class="btn btn-primary w-full btn-lg">🚀 Mulai Analisis</button>
+
+    <div class="text-center mt-2">
+      <a href="../index.html" style="font-size:0.85rem;color:var(--text-muted)">← Kembali ke Beranda</a>
+    </div>
+
+    <div style="margin-top:1.5rem;padding:1rem;background:var(--bg-2);border-radius:var(--radius-sm);font-size:0.8rem;color:var(--text-muted);line-height:1.6">
+      <strong style="color:var(--text)">ℹ️ Catatan:</strong> Data akun TikTok disimulasikan secara deterministik berdasarkan username. Tidak ada data nyata yang dikumpulkan.
+    </div>
+  </div>
+</div>
+<div id="toast-container"></div>
+<script src="../../js/logic/auth.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  if (AUTH.getUser()) { window.location.href = 'user-dashboard.html'; return; }
+  document.getElementById('btn-login').addEventListener('click', () => {
+    const username = document.getElementById('user-username').value.trim();
+    const password = document.getElementById('user-password').value;
+    const result   = AUTH.userLogin(username, password);
+    if (result.ok) {
+      showToast('Berhasil masuk! Mengalihkan ke dashboard…', 'success');
+      setTimeout(() => window.location.href = 'user-dashboard.html', 800);
+    } else {
+      const errEl = document.getElementById('login-error');
+      errEl.textContent = result.message; errEl.classList.remove('hidden');
+    }
+  });
+  document.addEventListener('keypress', e => { if (e.key === 'Enter') document.getElementById('btn-login').click(); });
+});
+</script>
+</body>
+</html>

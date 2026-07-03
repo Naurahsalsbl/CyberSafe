@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Artikel — CyberSafe Admin</title>
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/admin.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🛡️</div>
+      <div><div class="logo-text">CyberSafe</div><span class="logo-badge">Admin Panel</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <span class="nav-section-label">Menu</span>
+      <a href="admin-dashboard.html" class="nav-item"><span class="nav-icon">📊</span>Dashboard</a>
+      <a href="admin-articles.html" class="nav-item active"><span class="nav-icon">📰</span>Kelola Artikel</a>
+      <a href="admin-analyses.html" class="nav-item"><span class="nav-icon">🔍</span>Histori Analisis</a>
+      <a href="admin-account.html" class="nav-item"><span class="nav-icon">👤</span>Akun TikTok</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user-info">
+        <div class="sidebar-avatar" data-admin-initial>A</div>
+        <div><div class="sidebar-user-name" data-admin-name>Admin</div><div class="sidebar-user-role">Administrator</div></div>
+      </div>
+      <button class="nav-item w-full" id="btn-logout" style="color:var(--danger)"><span class="nav-icon">🚪</span>Logout</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+      <span class="topbar-title" id="form-title-heading">Tambah Artikel</span>
+      <div class="topbar-actions">
+        <a href="admin-articles.html" class="btn btn-outline btn-sm">← Kembali</a>
+      </div>
+    </div>
+    <div class="page-content">
+      <form id="article-form">
+        <div class="article-form-grid">
+          <!-- Main -->
+          <div>
+            <div class="card" style="margin-bottom:1rem">
+              <div class="card-header"><span class="card-title">Konten Artikel</span></div>
+              <div class="form-group">
+                <label class="form-label">Judul Artikel <span>*</span></label>
+                <input id="input-title" type="text" class="form-control" placeholder="Masukkan judul artikel yang menarik…">
+              </div>
+              <div class="form-group" style="margin-bottom:0">
+                <label class="form-label">Isi Artikel <span>*</span></label>
+                <textarea id="input-content" class="form-control content-editor" placeholder="Tulis isi artikel di sini…"></textarea>
+              </div>
+            </div>
+          </div>
+          <!-- Sidebar -->
+          <div class="article-form-sidebar">
+            <div class="card">
+              <div class="card-header"><span class="card-title">Publikasi</span></div>
+              <div class="form-group">
+                <label class="form-label">Kategori Risiko</label>
+                <select id="input-category" class="form-control">
+                  <option value="Semua">Semua</option>
+                  <option value="Rendah">Rendah</option>
+                  <option value="Sedang">Sedang</option>
+                  <option value="Tinggi">Tinggi</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary w-full">💾 Simpan Artikel</button>
+            </div>
+            <div class="card">
+              <div class="card-header"><span class="card-title">Thumbnail</span></div>
+              <div class="form-group">
+                <label class="form-label">URL Gambar</label>
+                <input id="input-thumbnail" type="url" class="form-control" placeholder="https://…">
+                <div class="form-hint">Gunakan URL gambar (Unsplash, dll)</div>
+              </div>
+              <div class="thumb-upload-area">
+                <img id="thumb-preview-img" src="" alt="" style="display:none" onload="this.style.display='block'" onerror="this.style.display='none'">
+                <div class="upload-hint">Preview thumbnail</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </main>
+</div>
+<div id="toast-container"></div>
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+<script src="../../js/logic/auth.js"></script>
+<script src="../../js/halaman/landing.js"></script>
+<script src="../../js/halaman/admin-articles.js"></script>
+<script>
+document.getElementById('btn-logout').addEventListener('click', () => { AUTH.adminLogout(); window.location.href = 'admin-login.html'; });
+document.getElementById('sidebar-toggle')?.addEventListener('click', () => { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('sidebar-overlay').classList.toggle('visible'); });
+document.getElementById('sidebar-overlay')?.addEventListener('click', () => { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sidebar-overlay').classList.remove('visible'); });
+</script>
+</body>
+</html>

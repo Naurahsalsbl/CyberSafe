@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Admin — CyberSafe</title>
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/user.css">
+</head>
+<body>
+<div class="login-page">
+  <div class="login-card animate-fade-in">
+    <div class="login-logo">
+      <div class="login-logo-icon">🛡️</div>
+      <div>
+        <div style="font-family:var(--font-display);font-weight:700;color:var(--text)">CyberSafe</div>
+        <div style="font-size:0.7rem;color:var(--text-dim)">Admin Panel</div>
+      </div>
+    </div>
+    <h2>Masuk sebagai Admin</h2>
+    <p class="subtitle">Gunakan kredensial admin untuk mengakses panel kontrol.</p>
+
+    <div class="form-group">
+      <label class="form-label">Email <span>*</span></label>
+      <input id="admin-email" type="email" class="form-control" placeholder="admin@cybersafe.id" value="admin@cybersafe.id">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password <span>*</span></label>
+      <input id="admin-password" type="password" class="form-control" placeholder="••••••••" value="admin123">
+    </div>
+    <div id="login-error" class="hidden" style="background:rgba(248,81,73,0.1);border:1px solid rgba(248,81,73,0.3);border-radius:var(--radius-sm);padding:0.75rem;font-size:0.875rem;color:var(--danger);margin-bottom:1rem"></div>
+    <button id="btn-login" class="btn btn-primary w-full btn-lg">🔐 Masuk</button>
+    <div class="text-center mt-2">
+      <a href="../index.html" style="font-size:0.85rem;color:var(--text-muted)">← Kembali ke Beranda</a>
+    </div>
+    <div style="margin-top:1.5rem;padding:0.75rem;background:var(--bg-2);border-radius:var(--radius-sm);font-size:0.78rem;color:var(--text-dim)">
+      Demo: <strong style="color:var(--text-muted)">admin@cybersafe.id</strong> / <strong style="color:var(--text-muted)">admin123</strong>
+    </div>
+  </div>
+</div>
+<div id="toast-container"></div>
+<script src="../../js/logic/auth.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  if (AUTH.getAdmin()) { window.location.href = 'admin-dashboard.html'; return; }
+  document.getElementById('btn-login').addEventListener('click', () => {
+    const email    = document.getElementById('admin-email').value.trim();
+    const password = document.getElementById('admin-password').value;
+    const result   = AUTH.adminLogin(email, password);
+    if (result.ok) {
+      showToast('Login berhasil! Mengalihkan…', 'success');
+      setTimeout(() => window.location.href = 'admin-dashboard.html', 800);
+    } else {
+      const errEl = document.getElementById('login-error');
+      errEl.textContent = result.message; errEl.classList.remove('hidden');
+    }
+  });
+  document.addEventListener('keypress', e => { if (e.key === 'Enter') document.getElementById('btn-login').click(); });
+});
+</script>
+</body>
+</html>

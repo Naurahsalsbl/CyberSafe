@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Analisis — CyberSafe Admin</title>
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/admin.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🛡️</div>
+      <div><div class="logo-text">CyberSafe</div><span class="logo-badge">Admin Panel</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <span class="nav-section-label">Menu</span>
+      <a href="admin-dashboard.html" class="nav-item"><span class="nav-icon">📊</span>Dashboard</a>
+      <a href="admin-articles.html" class="nav-item"><span class="nav-icon">📰</span>Kelola Artikel</a>
+      <a href="admin-analyses.html" class="nav-item active"><span class="nav-icon">🔍</span>Histori Analisis</a>
+      <a href="admin-account.html" class="nav-item"><span class="nav-icon">👤</span>Akun TikTok</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user-info">
+        <div class="sidebar-avatar" data-admin-initial>A</div>
+        <div><div class="sidebar-user-name" data-admin-name>Admin</div><div class="sidebar-user-role">Administrator</div></div>
+      </div>
+      <button class="nav-item w-full" id="btn-logout" style="color:var(--danger)"><span class="nav-icon">🚪</span>Logout</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+      <span class="topbar-title">Detail Analisis</span>
+      <div class="topbar-actions">
+        <a href="admin-analyses.html" class="btn btn-outline btn-sm">← Kembali</a>
+      </div>
+    </div>
+    <div class="page-content" id="analysis-detail-root">
+      <div class="page-header">
+        <h1 id="detail-username">@username</h1>
+        <p>Dianalisis pada: <span id="detail-analyzed-at"></span></p>
+      </div>
+      <div class="analysis-meta" id="detail-meta"></div>
+      <div class="recent-card">
+        <div class="card-header" style="padding:1rem 1.25rem"><span class="card-title">Detail Per Video</span></div>
+        <div class="table-container">
+          <table class="data-table">
+            <thead><tr><th>Judul Video</th><th>Views</th><th>Hate Comments</th><th>Fuzzy Score</th></tr></thead>
+            <tbody id="detail-videos-tbody"><tr><td colspan="4" class="text-center text-muted" style="padding:2rem">Memuat…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<div id="toast-container"></div>
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+<script src="../../js/logic/auth.js"></script>
+<script src="../../js/halaman/admin-analyses.js"></script>
+<script>
+document.getElementById('btn-logout').addEventListener('click', () => { AUTH.adminLogout(); window.location.href = 'admin-login.html'; });
+document.getElementById('sidebar-toggle')?.addEventListener('click', () => { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('sidebar-overlay').classList.toggle('visible'); });
+document.getElementById('sidebar-overlay')?.addEventListener('click', () => { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sidebar-overlay').classList.remove('visible'); });
+</script>
+</body>
+</html>
